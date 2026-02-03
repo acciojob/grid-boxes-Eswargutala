@@ -1,73 +1,56 @@
-/*  your css code here. If applicable */
-.container {
-    display: grid;
-    /* Define 4 equal-width columns */
-    grid-template-columns: repeat(4, 1fr);
-    /* Define 5 equal-height rows */
-    grid-template-rows: repeat(5, 1fr); 
-    gap: 10px; /* Adjust the gap size as needed*/
-    height: 600px; /* Example height for visualization */
-    width: 800px; /* Example width for visualization */
-    background-color: white;
+.grid-container {
+  display: grid;
+  /* Defines 4 equal-width columns */
+  grid-template-columns: repeat(4, 1fr);
+  /* Defines 5 equal-height rows */
+  grid-template-rows: repeat(5, 1fr);
+  gap: 10px; /* Adjust gap as needed */
+  background-color: white; /* Outer background */
+  width: 100%;
+  height: 600px; /* Example height */
 }
 
-.item {
-    background-color: #4CAF50; /* Green background color */
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 2em;
-    border-radius: 5px;
+.grid-container div {
+  background-color: #008000; /* Green background color */
+  border: 1px solid black;
+  display: flex;
+  color: white;
+	font-size: 25px;
+	padding: 2px;/* Adjust font size as needed */
 }
 
-/* Positioning for each item */
+/* Item 1 spans all 4 columns in the first row */
 .item1 {
-    grid-column: 1 / span 4; /* Span across all 4 columns */
-    grid-row: 1; /* Position in the first row */
+  grid-column: 1 / span 4;
+  grid-row: 1;
 }
 
+/* Item 2 spans 1 column across rows 2 to 5 */
 .item2 {
-    grid-column: 1;
-    grid-row: 2 / span 4; /* Span across rows 2, 3, 4, and 5*/
+  grid-column: 1;
+  grid-row: 2 / span 4;
 }
 
+/* Item 3 spans 2 columns in the second row */
 .item3 {
-    grid-column: 3;
-    grid-row:  / span 2; /* Span across rows 2 and 3 */
+  grid-column: 2 / span 1;
+  grid-row: 2;
 }
 
+/* Item 4 spans 2 columns across rows 3 and 4 */
 .item4 {
-    grid-column: 3 / span 2; /* Span across columns 3 and 4 */
-    grid-row: 4;
+  grid-column: 3 / span 2;
+  grid-row: 2 / span 1;
+}
+.item5{
+	grid-column: 2 / span 2;
+	grid-row: 3 / span 1
 }
 
-.item5 {
-    grid-column: 3;
-    grid-row: 3;
-}
-
-.item6 {
-    grid-column: 3 / span 2;
-    grid-row: 5;
-}
-
-.item7 {
-    grid-column: 2;
-    grid-row: 2 / span 2;
-}
-
-.item8 {
-    grid-column: 2;
-    grid-row: 4;
-}
-
-.item9 {
-    grid-column: 2;
-    grid-row: 5;
-}
-
+/* Item 10 spans 3 columns in the fifth row */
 .item10 {
-    grid-column: 4;
-    grid-row: 2 / span 2;
+  grid-column: 2 / span 3;
+  grid-row: 5;
 }
+
+/* The remaining items (5, 6, 7, 8, 9) use auto-placement within the remaining spaces */
